@@ -1,5 +1,5 @@
-// Name: your name
-// Student ID: your ID
+// Name: Dexter kojo Andoh
+// Student ID: 22448063
 // Question 1
 
 public class WalletTest {
