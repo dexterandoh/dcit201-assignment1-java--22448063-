@@ -1,42 +1,32 @@
 // Name: Dexter kojo Andoh
 // Student ID: 22448063
-// Question 3
+// Assignment: Q3 - Polymorphism
 
-public class CommissionEmployee extends Employee {
-
+public class CommissionEmployee {
+    private final String name;
+    private final int staffId;
+    private final double baseSalary;
     private double salesTotal;
     private double commissionRate;
-    private double baseSalary;
 
-    public CommissionEmployee(String name, String staffId,
-                              double baseSalary, double salesTotal,
-                              double commissionRate) {
-
-        super(name, staffId);
+    public CommissionEmployee(String name, int staffId, double baseSalary,
+                              double salesTotal, double commissionRate) {
+        this.name = name;
+        this.staffId = staffId;
         this.baseSalary = baseSalary;
         this.salesTotal = salesTotal;
         this.commissionRate = commissionRate;
     }
 
-    public double getSalesTotal() {
-        return salesTotal;
-    }
-
-    public double getCommissionRate() {
-        return commissionRate;
-    }
+    public String getName() { return name; }
+    public int getStaffId() { return staffId; }
+    public double getBaseSalary() { return baseSalary; }
+    public double getSalesTotal() { return salesTotal; }
+    public double getCommissionRate() { return commissionRate; }
 
     public double calculatePay() {
-        return baseSalary +
-               (salesTotal * commissionRate);
+        return baseSalary + (salesTotal * commissionRate);
     }
 
-    @Override
-    public double earnings() {
-        return calculatePay();
-    }
-
-    public String getRole() {
-        return "Commission";
-    }
+    public String getRole() { return "Commission"; }
 }

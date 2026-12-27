@@ -1,28 +1,44 @@
-// Name: Your Name
-// Student ID: Your Student ID
-// Question 3
+// Name: Dexter kojo Andoh
+// Student ID: 22448063
+// Question 3: Polymorphism
 
-public class HourlyEmployee extends Employee {
+public class HourlyEmployee {
 
+    // Fields
+    private String name;
+    private String staffId;
     private double hourlyRate;
     private double hoursWorked;
 
+    // Constructor
     public HourlyEmployee(String name, String staffId,
                           double hourlyRate, double hoursWorked) {
 
-        super(name, staffId);
+        this.name = name;
+        this.staffId = staffId;
         this.hourlyRate = hourlyRate;
         this.hoursWorked = hoursWorked;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getStaffId() {
+        return staffId;
+    }
+
+    // Getter for hourly rate
     public double getHourlyRate() {
         return hourlyRate;
     }
 
+    // Getter for hours worked
     public double getHoursWorked() {
         return hoursWorked;
     }
 
+    // Calculate monthly pay including overtime
     public double calculatePay() {
 
         if (hoursWorked <= 160) {
@@ -36,11 +52,7 @@ public class HourlyEmployee extends Employee {
         return regularPay + overtimePay;
     }
 
-    @Override
-    public double earnings() {
-        return calculatePay();
-    }
-
+    // Return employee role
     public String getRole() {
         return "Hourly";
     }

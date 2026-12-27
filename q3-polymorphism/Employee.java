@@ -1,8 +1,8 @@
 // Name: Dexter kojo Andoh
 // Student ID: 22448063
-// Question 3
-public class Employee {
+// Assignment: Q3 - Polymorphism
 
+public class Employee {
     private String name;
     private String staffId;
     private double monthlySalary;
@@ -13,30 +13,17 @@ public class Employee {
         this.monthlySalary = monthlySalary;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public String getStaffId() { return staffId; }
+    protected double getMonthlySalary() { return monthlySalary; }
 
-    public String getStaffId() {
-        return staffId;
-    }
+    public double calculatePay() { return monthlySalary; }
 
-    public double calculatePay() {
-        return monthlySalary;
-    }
-
-    public String getRole() {
-        return "Salaried";
-    }
+    public String getRole() { return "Salaried"; }
 
     @Override
     public String toString() {
-        return String.format(
-            "Staff ID: %s | Name: %s | Role: %s | Pay: GHS %.2f",
-            getStaffId(),
-            getName(),
-            getRole(),
-            calculatePay()
-        );
+        return String.format("ID: %d | Name: %s | Role: %s | Pay: $%.2f",
+                staffId, name, getRole(), calculatePay());
     }
 }

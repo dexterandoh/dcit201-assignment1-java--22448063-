@@ -1,216 +1,144 @@
-// Name: Your Name
-// Student ID: Your Student ID
-// Question 3
+// Name: Dexter kojo Andoh
+// Student ID: 22448063
+// Assignment: Q3 - Polymorphism
 
 public class PayrollTest {
+    public static void main(String[] args) {
+        Employee[] staff = {
+            new HourlyEmployee("Alice Smith", 101, 20.0, 200),
+            new HourlyEmployee("Bob Jones", 102, 20.0, 170),
+            new CommissionEmployee("Carol White", 103, 2000.0, 50000.0, 0.05),
+            new Intern("Dan Brown", 104)
+        };
 
-    static abstract class Employee {
-        public abstract String getName();
-        public abstract String getId();
-        public abstract double calculateSalary();
+        System.out.println("=== Employees ===");
+        for (Employee e : staff) {
+            System.out.println(e);
+        }
+
+        System.out.printf("%nTotal payroll: $%.2f%n", Payroll.totalPayroll(staff));
+
+        Employee target = staff[1];
+        System.out.printf("%nBonus for %s%n", target.getName());
+        System.out.printf("Default (10%%): $%.2f%n", Payroll.calculateBonus(target));
+        System.out.printf("Custom (15%%): $%.2f%n", Payroll.calculateBonus(target, 15.0));
+
+        System.out.println("\n=== Descriptions ===");
+        for (Employee e : staff) {
+            System.out.println(Payroll.describe(e));
+        }
+    }
+
+    abstract static class Employee {
+        private final String name;
+        private final int id;
+
+        Employee(String name, int id) {
+            this.name = name;
+            this.id = id;
+        }
+
+        String getName() { return name; }
+        int getId() { return id; }
+        abstract double calculatePay();
 
         @Override
         public String toString() {
-            return getName() + " (" + getId() + ")";
+            return getName() + " (ID: " + getId() + ")";
         }
     }
 
-    static class Payroll {
-        public static String describe(Employee employee) {
-            return String.format("Salary: GHS %.2f", employee.calculateSalary());
-        }
-
-        public static double calculateBonus(Employee employee) {
-            return calculateBonus(employee, 10.0);
-        }
-
-        public static double calculateBonus(Employee employee, double percentage) {
-            return employee.calculateSalary() * percentage / 100.0;
-        }
-
-        public static double totalPayroll(Employee[] staff) {
-            double total = 0.0;
-            for (Employee employee : staff) {
-                total += employee.calculateSalary();
-            }
-            return total;
-        }
-    }
-
-    // Local implementations keep the polymorphism demo self-contained.
     static class HourlyEmployee extends Employee {
-        private final String name;
-        private final String id;
         private final double hourlyRate;
         private final double hoursWorked;
 
-        HourlyEmployee(String name, String id, double hourlyRate, double hoursWorked) {
-            super();
-            this.name = name;
-            this.id = id;
+        HourlyEmployee(String name, int id, double hourlyRate, double hoursWorked) {
+            super(name, id);
             this.hourlyRate = hourlyRate;
             this.hoursWorked = hoursWorked;
         }
 
         @Override
-        public String getName() {
-            return name;
-        }
-
-        public String getId() {
-            return id;
-        }
-
-        @Override
-        public double calculateSalary() {
+        double calculatePay() {
             double regularHours = Math.min(hoursWorked, 40.0);
             double overtimeHours = Math.max(hoursWorked - 40.0, 0.0);
             return regularHours * hourlyRate + overtimeHours * hourlyRate * 1.5;
         }
 
-        public double calculatePay() {
-            return calculateSalary();
-        }
-
-        public double getSalary() {
-            return calculateSalary();
+        @Override
+        public String toString() {
+            return super.toString() + " - Hourly Pay: $" + String.format("%.2f", calculatePay());
         }
     }
 
     static class CommissionEmployee extends Employee {
-        private final String name;
-        private final String id;
         private final double baseSalary;
-        private final double sales;
+        private final double grossSales;
         private final double commissionRate;
 
-        CommissionEmployee(String name, String id, double baseSalary,
-                           double sales, double commissionRate) {
-            super();
-            this.name = name;
-            this.id = id;
+        CommissionEmployee(String name, int id, double baseSalary,
+                           double grossSales, double commissionRate) {
+            super(name, id);
             this.baseSalary = baseSalary;
-            this.sales = sales;
+            this.grossSales = grossSales;
             this.commissionRate = commissionRate;
         }
 
         @Override
-        public String getName() {
-            return name;
-        }
-
-        public String getId() {
-            return id;
+        double calculatePay() {
+            return baseSalary + grossSales * commissionRate;
         }
 
         @Override
-        public double calculateSalary() {
-            return baseSalary + sales * commissionRate;
-        }
-
-        public double calculatePay() {
-            return calculateSalary();
-        }
-
-        public double getSalary() {
-            return calculateSalary();
+        public String toString() {
+            return super.toString() + " - Commission Pay: $" + String.format("%.2f", calculatePay());
         }
     }
 
     static class Intern extends Employee {
-        private static final double STIPEND = 500.0;
-        private final String name;
-        private final String id;
+        private static final double INTERN_PAY = 500.0;
 
-        Intern(String name, String id) {
-            super();
-            this.name = name;
-            this.id = id;
-        }
+        Intern(String name, int id) {
+            super(name, id);
+ }
 
         @Override
-        public String getName() {
-            return name;
-        }
-
-        public String getId() {
-            return id;
-        }
+        double calculatePay() { return INTERN_PAY; }
 
         @Override
-        public double calculateSalary() {
-            return STIPEND;
-        }
-
-        public double calculatePay() {
-            return calculateSalary();
-        }
-
-        public double getSalary() {
-            return calculateSalary();
+        public String toString() {
+            return super.toString() + " - Intern Pay: $" + String.format("%.2f", calculatePay());
         }
     }
 
-    public static void main(String[] args) {
-
-        // Create different employee objects
-        Employee[] staff = {
-
-            new HourlyEmployee(
-                "Kwame Mensah", "EMP001", 25.0, 140.0
-            ),
-
-            new HourlyEmployee(
-                "Ama Boateng", "EMP002", 25.0, 180.0
-            ),
-
-            new CommissionEmployee(
-                "Kofi Asante", "EMP003",
-                2000.0, 10000.0, 0.05
-            ),
-
-            new Intern(
-                "Abena Owusu", "EMP004"
-            )
-        };
-
-        // Display payroll heading
-        System.out.println("===== EMPLOYEE PAYROLL SYSTEM =====");
-
-        // Display each employee's information
-        for (Employee employee : staff) {
-
-            System.out.println("\n----------------------------");
-
-            System.out.println(employee.toString());
-
-            System.out.println(Payroll.describe(employee));
-
-            // Calculate default bonus
-            double bonus = Payroll.calculateBonus(employee);
-
-            System.out.printf(
-                "Default Bonus: GHS %.2f%n", bonus
-            );
-
-            // Calculate 15% bonus
-            double customBonus =
-                Payroll.calculateBonus(employee, 15.0);
-
-            System.out.printf(
-                "15%% Bonus: GHS %.2f%n", customBonus
-            );
+    static class Payroll {
+        static double totalPayroll(Employee[] staff) {
+            double total = 0.0;
+            for (Employee employee : staff) {
+                total += employee.calculatePay();
+            }
+            return total;
         }
 
-        // Calculate total payroll
-        double total = Payroll.totalPayroll(staff);
+        static double calculateBonus(Employee employee) {
+            return calculateBonus(employee, 10.0);
+        }
 
-        System.out.println("\n============================");
+        static double calculateBonus(Employee employee, double percentage) {
+            return employee.calculatePay() * percentage / 100.0;
+        }
 
-        System.out.printf(
-            "TOTAL PAYROLL: GHS %.2f%n", total
-        );
-
-        System.out.println("============================");
+        static String describe(Employee employee) {
+            if (employee instanceof HourlyEmployee) {
+                return employee.getName() + " is paid by the hour.";
+            }
+            if (employee instanceof CommissionEmployee) {
+                return employee.getName() + " earns a base salary plus commission.";
+            }
+            if (employee instanceof Intern) {
+                return employee.getName() + " is an intern.";
+            }
+            return employee.getName() + " is an employee.";
+        }
     }
 }
