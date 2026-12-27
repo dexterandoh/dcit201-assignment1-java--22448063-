@@ -1,97 +1,129 @@
+import java.util.Locale;
+
 // Name: Dexter kojo Andoh
 // Student ID: 22448063
 // Question 1
 
 public class MoMoWallet {
 
-    // Six fields
-    private String ownerName;
+    private final String ownerName;
     private final String phoneNumber;
     private String pin;
     private double balance;
     private int transactionCount;
     private double withdrawnToday;
 
-    // Constant
     public static final double DAILY_LIMIT = 5000.0;
 
-    // Getter for the owner name
     public String getOwnerName() {
         return ownerName;
     }
 
-    // Getter for the phone number
     public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    // Getter for the transaction count
+    public double getBalance() {
+        return balance;
+    }
+
     public int getTransactionCount() {
         return transactionCount;
     }
 
-    // Constructor
     public MoMoWallet(String ownerName, String phoneNumber, String pin) {
-
-        // Validate phone number: exactly 10 digits
+        if (ownerName == null || ownerName.isBlank()) {
+            throw new IllegalArgumentException("Invalid owner name.");
+        }
         if (phoneNumber == null || !phoneNumber.matches("\\d{10}")) {
             throw new IllegalArgumentException("Invalid phone number.");
         }
-
-        // Validate PIN: exactly 4 digits
-        if (pin == null || !pin.matches("\\d{4}")) {
+        if (!isValidPin(pin)) {
             throw new IllegalArgumentException("Invalid PIN.");
         }
 
         this.ownerName = ownerName;
         this.phoneNumber = phoneNumber;
         this.pin = pin;
-        this.balance = 0.0;
-        this.transactionCount = 0;
-        this.withdrawnToday = 0.0;
     }
 
-    // Deposit method
     public boolean deposit(double amount) {
-
-        if (!Double.isFinite(amount) || amount <= 0) {
+        if (!isValidAmount(amount) || !Double.isFinite(balance + amount)) {
             return false;
         }
 
         balance += amount;
         transactionCount++;
-
         return true;
     }
 
-    // Withdrawal method
     public boolean withdraw(double amount, String pin) {
-
-        // Check PIN
-        if (!this.pin.equals(pin)) {
+        if (!isAuthorized(pin) || !canDebit(amount)) {
             return false;
         }
 
-        // Check withdrawal amount
-        if (!Double.isFinite(amount) || amount <= 0) {
+        balance -= amount;
+        withdrawnToday += amount;
+        transactionCount++;
+        return true;
+    }
+
+    public boolean transfer(MoMoWallet recipient, double amount, String pin) {
+        if (recipient == null || recipient == this
+                || !isAuthorized(pin) || !canDebit(amount)
+                || !Double.isFinite(recipient.balance + amount)) {
             return false;
         }
 
-        // Check available balance
-        if (amount > balance) {
-            return false;
-        }
-
-        // Check daily withdrawal limit
-        if (amount > DAILY_LIMIT - withdrawnToday) {
-            return false;
-        }
-
-        // Process withdrawal
         balance -= amount;
         withdrawnToday += amount;
         transactionCount++;
 
+        recipient.balance += amount;
+        recipient.transactionCount++;
         return true;
+    }
+
+    public boolean changePin(String currentPin, String newPin) {
+        if (!isAuthorized(currentPin) || !isValidPin(newPin)) {
+            return false;
+        }
+
+        pin = newPin;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                Locale.ROOT,
+                "MoMoWallet{ownerName='%s', phoneNumber='%s', balance=%.2f, transactionCount=%d}",
+                ownerName,
+                maskPhoneNumber(),
+                balance,
+                transactionCount
+        );
+    }
+
+    private boolean canDebit(double amount) {
+        return isValidAmount(amount)
+                && amount <= balance
+                && amount <= DAILY_LIMIT - withdrawnToday;
+    }
+
+    private boolean isAuthorized(String candidatePin) {
+        return pin.equals(candidatePin);
+    }
+
+    private static boolean isValidAmount(double amount) {
+        return Double.isFinite(amount) && amount > 0;
+    }
+
+    private static boolean isValidPin(String pin) {
+        return pin != null && pin.matches("\\d{4}");
+    }
+
+    private String maskPhoneNumber() {
+        return "******" + phoneNumber.substring(6);
     }
 }
