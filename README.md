@@ -162,28 +162,11 @@ Dan Brown is an intern.]
 ```powershell
 cd .\q4-abstraction
 javac Notification.java Schedulable.java SmsNotification.java EmailNotification.java PushNotification.java NotificationService.java NotificationTest.java
-java NotificationTest
+java NotificationTest | Tee-Object -FilePath .\Q4-output.txt
 cd ..
 ```
 
-**Actual Q4 output** (paste the full output from your own `java NotificationTest` run):
-
-```text
-[Notification Test Running
-=== Sending ===
-Sent via SMS to 0412345678: "Your appointment is confirmed ..." (cost: $0.05)
-FAILED [SMS]: invalid recipient '12345'
-Sent via Email to alice@example.com: "Welcome aboard!" (cost: $0.00)
-FAILED [Email]: invalid recipient 'not-an-email'
-Sent via Push to tok_abcdefghijkl1234: "New message waiting" (cost: $0.00)
-FAILED [Push]: invalid recipient 'tok_short'
-Total cost of valid notifications: $0.05
-
-=== Scheduling ===
-SMS scheduled for 2027-01-05 09:00
-Email scheduled for 2027-01-05 09:00
-Scheduling complete.]
-```
+**Actual Q4 output:** Pending capture after running the updated `NotificationTest`. The tests now cover valid and invalid recipients, SMS costs at 160 and 161 characters, scheduling support, and total cost calculation.
 
 **In your README: What happens if you try `new Notification(...)` in `main()`?**
 
