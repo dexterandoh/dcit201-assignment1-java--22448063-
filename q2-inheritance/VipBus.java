@@ -1,9 +1,9 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 2
 
 public class VipBus extends IntercityBus {
-    private boolean hasWifi;
+    private final boolean hasWifi;
 
     public VipBus(String reg, int capacity, double baseFare,
                   String company, boolean hasWifi) {

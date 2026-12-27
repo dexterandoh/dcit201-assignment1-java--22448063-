@@ -1,5 +1,5 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 2
 
 public class Vehicle {
@@ -8,7 +8,7 @@ public class Vehicle {
 
     private final String registrationNumber;
     private final int capacity;
-    protected double baseFare;
+    protected final double baseFare;
 
     public Vehicle(String registrationNumber, int capacity, double baseFare) {
         this.registrationNumber = registrationNumber;

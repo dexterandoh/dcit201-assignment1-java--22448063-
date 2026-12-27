@@ -1,15 +1,13 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 2
 
 public class Trotro extends Vehicle {
 
-    private String route;
-    private double baseFare;
+    private final String route;
 
     public Trotro(String reg, int capacity, double baseFare, String route) {
         super(reg, capacity, baseFare);
-        this.baseFare = baseFare;
         this.route = route;
     }
 

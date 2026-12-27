@@ -1,18 +1,17 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 2
 
 public class Taxi extends Vehicle {
 
-    private boolean airConditioned;
-    private double baseFare;
+    private final boolean airConditioned;
 
     public Taxi(String reg, double baseFare, boolean airConditioned) {
         super(reg, 4, baseFare);
-        this.baseFare = baseFare;
         this.airConditioned = airConditioned;
     }
 
+    @Override
     public double calculateFare(double km) {
         double fare = baseFare * km;
 
