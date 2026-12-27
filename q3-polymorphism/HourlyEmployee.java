@@ -1,59 +1,48 @@
-// Name: Dexter kojo Andoh
+// Name: Dexter Kojo Andoh
 // Student ID: 22448063
-// Question 3: Polymorphism
+// Assignment: Q3 - Polymorphism
 
-public class HourlyEmployee {
+public class HourlyEmployee extends Employee {
+    private static final double REGULAR_MONTHLY_HOURS = 160.0;
+    private final double hourlyRate;
+    private final double hoursWorked;
 
-    // Fields
-    private String name;
-    private String staffId;
-    private double hourlyRate;
-    private double hoursWorked;
-
-    // Constructor
     public HourlyEmployee(String name, String staffId,
                           double hourlyRate, double hoursWorked) {
+        super(name, staffId, 0.0);
+        if (!Double.isFinite(hourlyRate) || hourlyRate < 0) {
+            throw new IllegalArgumentException("Hourly rate must be finite and non-negative.");
+        }
+        if (!Double.isFinite(hoursWorked) || hoursWorked < 0) {
+            throw new IllegalArgumentException("Hours worked must be finite and non-negative.");
+        }
 
-        this.name = name;
-        this.staffId = staffId;
         this.hourlyRate = hourlyRate;
         this.hoursWorked = hoursWorked;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getStaffId() {
-        return staffId;
-    }
-
-    // Getter for hourly rate
     public double getHourlyRate() {
         return hourlyRate;
     }
 
-    // Getter for hours worked
     public double getHoursWorked() {
         return hoursWorked;
     }
 
-    // Calculate monthly pay including overtime
+    @Override
     public double calculatePay() {
-
-        if (hoursWorked <= 160) {
-            return hoursWorked * hourlyRate;
-        }
-
-        double regularPay = 160 * hourlyRate;
-        double overtimeHours = hoursWorked - 160;
-        double overtimePay = overtimeHours * hourlyRate * 1.5;
-
-        return regularPay + overtimePay;
+        double regularHours = Math.min(hoursWorked, REGULAR_MONTHLY_HOURS);
+        double overtimeHours = Math.max(hoursWorked - REGULAR_MONTHLY_HOURS, 0.0);
+        return regularHours * hourlyRate + overtimeHours * hourlyRate * 1.5;
     }
 
-    // Return employee role
+    @Override
     public String getRole() {
         return "Hourly";
+    }
+
+    @Override
+    public String getDescription() {
+        return "is paid by the hour.";
     }
 }
