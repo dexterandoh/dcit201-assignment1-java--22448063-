@@ -1,5 +1,5 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 4
 
 import java.util.ArrayList;
@@ -7,9 +7,12 @@ import java.util.List;
 
 public class NotificationService {
 
-    private List<Notification> notifications = new ArrayList<>();
+    private final List<Notification> notifications = new ArrayList<>();
 
     public void add(Notification n) {
+        if (n == null) {
+            throw new IllegalArgumentException("Notification cannot be null.");
+        }
         notifications.add(n);
     }
 
