@@ -1,5 +1,5 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 4
 
 public class SmsNotification extends Notification implements Schedulable {
@@ -21,11 +21,7 @@ public class SmsNotification extends Notification implements Schedulable {
 
     @Override
     public double getCost() {
-        String message = getMessage();
-        int length = message == null ? 0 : message.length();
-
-        int parts = Math.max(1, (int) Math.ceil(length / 160.0));
-
+        int parts = Math.max(1, (getMessage().length() + 159) / 160);
         return parts * 0.05;
     }
 

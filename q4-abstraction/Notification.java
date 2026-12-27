@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 // Name: Dexter Kojo Andoh
 // Student ID: 22448063
 // Assignment: Q4 - Abstraction
@@ -8,7 +10,7 @@ public abstract class Notification {
 
     public Notification(String recipient, String message) {
         this.recipient = recipient;
-        this.message = (message == null) ? "" : message;
+        this.message = message == null ? "" : message;
     }
 
     public String getRecipient() { return recipient; }
@@ -23,7 +25,7 @@ public abstract class Notification {
             return "FAILED [" + getChannel() + "]: invalid recipient '" + recipient + "'";
         }
         String preview = message.length() > 30 ? message.substring(0, 30) + "..." : message;
-        return String.format("Sent via %s to %s: \"%s\" (cost: $%.2f)",
+        return String.format(Locale.ROOT, "Sent via %s to %s: \"%s\" (cost: $%.2f)",
                 getChannel(), recipient, preview, getCost());
     }
 }

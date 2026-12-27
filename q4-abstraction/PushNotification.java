@@ -1,5 +1,5 @@
-// Name: Your Name
-// Student ID: Your Student ID
+// Name: Dexter Kojo Andoh
+// Student ID: 22448063
 // Question 4
 
 public class PushNotification extends Notification {
@@ -15,11 +15,9 @@ public class PushNotification extends Notification {
 
     @Override
     public boolean isValidRecipient() {
-        String r = getRecipient();
-
-        return r != null &&
-               r.startsWith("tok_") &&
-               r.length() >= 12;
+        String recipient = getRecipient();
+        return recipient != null
+            && recipient.matches("tok_[A-Za-z0-9]{8,}");
     }
 
     @Override
